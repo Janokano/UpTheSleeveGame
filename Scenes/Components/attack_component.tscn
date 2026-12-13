@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b43fcti05wy5u"]
+
+[ext_resource type="Script" uid="uid://cye82vir4thr7" path="res://Scripts/Components/attack_component.gd" id="1_sn2ne"]
+
+[node name="AttackComponent" type="Area2D" unique_id=906806979]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_sn2ne")

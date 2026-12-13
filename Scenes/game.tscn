@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bpwpeukhikh7"]
+
+[ext_resource type="Script" uid="uid://bombok1c4btde" path="res://Scripts/game_manager.gd" id="1_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://d0py55jmm26jv" path="res://Scenes/Levels/level_2.tscn" id="2_wowpa"]
+[ext_resource type="PackedScene" uid="uid://dqeurfdd4keco" path="res://Scenes/player.tscn" id="3_3dryh"]
+[ext_resource type="Script" uid="uid://oqnv54jxeldr" path="res://Scripts/level_list.gd" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://c8qk7mst33ais" path="res://Scenes/ingame_ui.tscn" id="4_wowpa"]
+[ext_resource type="Script" uid="uid://i6dlge843u1j" path="res://Scenes/audio_stream_player.gd" id="6_i6g32"]
+[ext_resource type="AudioStream" uid="uid://calw4okjfgvkg" path="res://Assets/Audio/xylophone_negative.wav" id="7_v158k"]
+[ext_resource type="AudioStream" uid="uid://dmcn4552aydnb" path="res://Assets/Audio/match_xylophone_10_MAX.wav" id="8_h4fw4"]
+
+[node name="GameManager" type="Node" unique_id=1181540214 node_paths=PackedStringArray("ui", "audio")]
+script = ExtResource("1_qxrlw")
+temp_start_level = ExtResource("2_wowpa")
+player_blueprint = ExtResource("3_3dryh")
+ui = NodePath("CanvasLayer/IngameUI")
+audio = NodePath("AudioStreamPlayer")
+
+[node name="LevelList" type="Node" parent="." unique_id=1359048234]
+script = ExtResource("3_wrm1d")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1563000231]
+
+[node name="IngameUI" parent="CanvasLayer" unique_id=1699886510 instance=ExtResource("4_wowpa")]
+offset_left = 1.0
+offset_right = 1155.0
+offset_bottom = 648.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=892129996]
+script = ExtResource("6_i6g32")
+die = ExtResource("7_v158k")
+win = ExtResource("8_h4fw4")

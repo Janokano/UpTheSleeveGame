@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dr7mp5iv3a4oy"]
+
+[ext_resource type="Script" uid="uid://cqn2ioqya3yke" path="res://Scripts/Components/health_component.gd" id="1_yf5fb"]
+
+[node name="HealthComponent" type="Area2D" unique_id=1874220891]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_yf5fb")
+
+[node name="Timer" type="Timer" parent="." unique_id=746127389]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

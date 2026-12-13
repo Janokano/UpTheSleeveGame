@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://c8qk7mst33ais"]
+
+[ext_resource type="Script" uid="uid://cou0d7tojj8n8" path="res://Scripts/ingame_ui.gd" id="1_kvti7"]
+[ext_resource type="PackedScene" uid="uid://6t51oan0flws" path="res://Scenes/Heart.tscn" id="1_tcpi4"]
+[ext_resource type="Texture2D" uid="uid://bxtl8tvlnowhl" path="res://Assets/UI/karo.png" id="2_hve42"]
+[ext_resource type="Texture2D" uid="uid://cx2n0f234uv37" path="res://Assets/UI/FullHeart.png" id="2_lqtmf"]
+[ext_resource type="Texture2D" uid="uid://qc35rtak5ycu" path="res://Assets/UI/trefl.png" id="3_wmyah"]
+[ext_resource type="Texture2D" uid="uid://c7yn4v340amyt" path="res://Assets/UI/kier.png" id="4_wubsm"]
+[ext_resource type="Texture2D" uid="uid://bvv63b41j8psl" path="res://Assets/UI/karta.png" id="5_wmyah"]
+[ext_resource type="Texture2D" uid="uid://b8vo01tlau07e" path="res://Assets/UI/progressUnder.png" id="8_dv6vy"]
+[ext_resource type="Texture2D" uid="uid://b8awunikuxmko" path="res://Assets/UI/progressProgress.png" id="9_tlkgg"]
+
+[node name="IngameUI" type="Control" unique_id=1699886510 node_paths=PackedStringArray("hearts", "card", "time_left_text", "fade", "death_screen", "progress_bar")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1154.0
+offset_bottom = 645.0
+script = ExtResource("1_kvti7")
+hearts = [NodePath("HBoxContainer/Heart0"), NodePath("HBoxContainer/Heart1"), NodePath("HBoxContainer/Heart2"), NodePath("HBoxContainer/Heart3")]
+card = NodePath("Card")
+card_textures = Array[Texture2D]([ExtResource("2_hve42"), ExtResource("3_wmyah"), ExtResource("4_wubsm"), ExtResource("5_wmyah")])
+time_left_text = NodePath("Time_left")
+fade = NodePath("Fade")
+death_screen = NodePath("Death")
+progress_bar = NodePath("UltimateProgress")
+
+[node name="UltimateProgress" type="TextureProgressBar" parent="." unique_id=1209813765]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 120.0
+offset_right = 141.99991
+offset_bottom = 159.99997
+scale = Vector2(3.5, 3.5)
+max_value = 4.0
+fill_mode = 3
+texture_under = ExtResource("8_dv6vy")
+texture_progress = ExtResource("9_tlkgg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=930696732]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 5.0
+offset_right = 124.0
+offset_bottom = 38.0
+scale = Vector2(2.74, 2.74)
+theme_override_constants/separation = -4
+
+[node name="Heart0" parent="HBoxContainer" unique_id=326904300 instance=ExtResource("1_tcpi4")]
+layout_mode = 2
+texture = ExtResource("2_lqtmf")
+
+[node name="Heart1" parent="HBoxContainer" unique_id=337633264 instance=ExtResource("1_tcpi4")]
+layout_mode = 2
+texture = ExtResource("2_lqtmf")
+
+[node name="Heart2" parent="HBoxContainer" unique_id=1662506889 instance=ExtResource("1_tcpi4")]
+layout_mode = 2
+texture = ExtResource("2_lqtmf")
+
+[node name="Heart3" parent="HBoxContainer" unique_id=38322622 instance=ExtResource("1_tcpi4")]
+layout_mode = 2
+texture = ExtResource("2_lqtmf")
+
+[node name="Card" type="TextureRect" parent="." unique_id=907785818]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 106.0
+offset_right = 53.0
+offset_bottom = 146.0
+scale = Vector2(3.440001, 3.440001)
+texture = ExtResource("5_wmyah")
+
+[node name="textTime" type="Label" parent="." unique_id=259545154]
+layout_mode = 0
+offset_left = 204.0
+offset_top = 106.0
+offset_right = 352.0
+offset_bottom = 151.0
+theme_override_font_sizes/font_size = 32
+text = "Time left:"
+
+[node name="Time_left" type="Label" parent="." unique_id=325357549]
+layout_mode = 0
+offset_left = 225.0
+offset_top = 152.0
+offset_right = 373.0
+offset_bottom = 197.0
+theme_override_font_sizes/font_size = 32
+text = "00:00"
+
+[node name="Timer" type="Timer" parent="." unique_id=1567747597]
+one_shot = true
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1815582153]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 1154.0
+offset_bottom = 649.0
+
+[node name="Death" type="ColorRect" parent="." unique_id=1816904508]
+layout_mode = 0
+offset_right = 1154.0
+offset_bottom = 651.0
+color = Color(0.94, 0.50008005, 0.20680003, 1)
+
+[node name="Label" type="Label" parent="Death" unique_id=59286521]
+modulate = Color(0.57, 0.23655, 0.12540002, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.24100001
+anchor_right = 0.5
+anchor_bottom = 0.24100001
+offset_left = -350.0
+offset_top = -113.89101
+offset_right = 351.0
+offset_bottom = 114.10899
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 167
+text = "You died"
+
+[node name="Label2" type="Label" parent="Death" unique_id=415341073]
+modulate = Color(0.57, 0.23655, 0.12540002, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -38.0
+offset_right = 270.0
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 57
+text = "and turned into lava"
+
+[node name="Button" type="Button" parent="Death" unique_id=1205619608]
+modulate = Color(0.89, 0.2225, 0.2225, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.67800003
+anchor_right = 0.5
+anchor_bottom = 0.67800003
+offset_left = -189.0
+offset_top = -36.37802
+offset_right = 189.0
+offset_bottom = 40.62198
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 53
+text = "Respawn?"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timeout"]
+[connection signal="button_up" from="Death/Button" to="." method="_on_respawn_button_up"]

@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bql3ea51qjrk6"]
+
+[ext_resource type="Script" uid="uid://f31yjn4ojhoi" path="res://Scripts/Enemy/flippy_melee_enemy.gd" id="1_7c3p7"]
+[ext_resource type="SpriteFrames" uid="uid://cuyfuxq6d1sqq" path="res://Assets/Enemies/RatSpriteFrames.tres" id="1_qsmhu"]
+[ext_resource type="PackedScene" uid="uid://b43fcti05wy5u" path="res://Scenes/Components/attack_component.tscn" id="2_7c3p7"]
+[ext_resource type="PackedScene" uid="uid://dr7mp5iv3a4oy" path="res://Scenes/Components/health_component.tscn" id="3_yiyuv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ngopw"]
+size = Vector2(23, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uh131"]
+size = Vector2(30, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7c3p7"]
+size = Vector2(80, 25)
+
+[node name="RatEnemy" type="CharacterBody2D" unique_id=241320510 node_paths=PackedStringArray("Rface_cast", "Rfloor_cast", "Lfloor_cast", "Lface_cast")]
+collision_layer = 4
+collision_mask = 6
+script = ExtResource("1_7c3p7")
+Rface_cast = NodePath("FaceCastR")
+Rfloor_cast = NodePath("FloorCastR")
+Lfloor_cast = NodePath("FloorCastL")
+Lface_cast = NodePath("FaceCastL")
+iFrameTime = 0.3
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1438740566]
+sprite_frames = ExtResource("1_qsmhu")
+animation = &"Attack"
+frame = 7
+frame_progress = 0.20339626
+
+[node name="CollisionAttack" parent="." unique_id=906806979 instance=ExtResource("2_7c3p7")]
+damage = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionAttack" unique_id=1681788270]
+visible = false
+position = Vector2(0.5, 5.5)
+shape = SubResource("RectangleShape2D_ngopw")
+
+[node name="HealthComponent" parent="." unique_id=1874220891 instance=ExtResource("3_yiyuv")]
+max_health = 6
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="HealthComponent" unique_id=476361534]
+visible = false
+position = Vector2(0.5, 5.5)
+shape = SubResource("RectangleShape2D_ngopw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1153919039]
+visible = false
+position = Vector2(0, 3.5)
+shape = SubResource("RectangleShape2D_uh131")
+
+[node name="Timer" type="Timer" parent="." unique_id=1057372413]
+one_shot = true
+
+[node name="FloorCastR" type="RayCast2D" parent="." unique_id=186114300]
+position = Vector2(19, 11)
+target_position = Vector2(0, 7)
+collision_mask = 2
+
+[node name="FloorCastL" type="RayCast2D" parent="." unique_id=911316103]
+position = Vector2(-19, 11)
+target_position = Vector2(0, 7)
+collision_mask = 2
+
+[node name="FaceCastR" type="RayCast2D" parent="." unique_id=239487696]
+position = Vector2(17, -7)
+target_position = Vector2(5, 0)
+collision_mask = 2
+
+[node name="FaceCastL" type="RayCast2D" parent="." unique_id=1717285516]
+position = Vector2(-17, -7)
+target_position = Vector2(-5, 0)
+collision_mask = 2
+
+[node name="BiteAttack" parent="." unique_id=1022059261 instance=ExtResource("2_7c3p7")]
+active = false
+damage = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BiteAttack" unique_id=430862469]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_7c3p7")

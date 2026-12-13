@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dqeurfdd4keco"]
+
+[ext_resource type="Script" uid="uid://iyiu7gfdtgqf" path="res://Scripts/player.gd" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://cssb751a3att4" path="res://Scripts/Components/input_component.gd" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://cl03o87bl54fc" path="res://Scripts/Components/move_component.gd" id="3_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://dnyynlp5vj3tv" path="res://Assets/GamblerSprite.png" id="4_vgqql"]
+[ext_resource type="Script" uid="uid://dl56urj0dox7t" path="res://Scripts/Components/hearts_component.gd" id="5_8erm5"]
+[ext_resource type="Script" uid="uid://c1bfj5h5n5m83" path="res://Scripts/Components/spades_component.gd" id="6_f1ek2"]
+[ext_resource type="Script" uid="uid://dhdl8ldarum5g" path="res://Scripts/Components/clubs_component.gd" id="7_tx1dd"]
+[ext_resource type="Script" uid="uid://dhg11io22ndpx" path="res://Scripts/Components/diamonds_component.gd" id="8_gymyn"]
+[ext_resource type="PackedScene" uid="uid://b43fcti05wy5u" path="res://Scenes/Components/attack_component.tscn" id="9_tx1dd"]
+[ext_resource type="PackedScene" uid="uid://dr7mp5iv3a4oy" path="res://Scenes/Components/health_component.tscn" id="10_tx1dd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(26.6787, 36.35585)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(12, 27)
+
+[node name="Player" type="CharacterBody2D" unique_id=1934720110]
+script = ExtResource("1_v0iea")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1256382549]
+texture = ExtResource("4_vgqql")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1335562445]
+visible = false
+position = Vector2(0.5000001, -0.50000006)
+scale = Vector2(0.93707716, 0.8526826)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="InputComponent" type="Node" parent="." unique_id=1615324391]
+unique_name_in_owner = true
+script = ExtResource("2_cvnsp")
+
+[node name="MoveComponent" type="Node" parent="." unique_id=1617650031]
+unique_name_in_owner = true
+script = ExtResource("3_6t5aa")
+
+[node name="HeartsComponent" type="Node" parent="." unique_id=171617329]
+unique_name_in_owner = true
+script = ExtResource("5_8erm5")
+
+[node name="SpadesComponent" type="Node" parent="." unique_id=59413687]
+unique_name_in_owner = true
+script = ExtResource("6_f1ek2")
+
+[node name="ClubsComponent" type="Node" parent="." unique_id=1773828593]
+unique_name_in_owner = true
+script = ExtResource("7_tx1dd")
+
+[node name="DiamondsComponent" type="Node" parent="." unique_id=1373055074]
+unique_name_in_owner = true
+script = ExtResource("8_gymyn")
+
+[node name="AttackComponent" parent="DiamondsComponent" unique_id=906806979 instance=ExtResource("9_tx1dd")]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DiamondsComponent/AttackComponent" unique_id=2031085287]
+visible = false
+shape = SubResource("RectangleShape2D_57qmd")
+
+[node name="Timer" type="Timer" parent="." unique_id=1017897245]
+one_shot = true
+
+[node name="HealthComponent" parent="." unique_id=1874220891 instance=ExtResource("10_tx1dd")]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HealthComponent" unique_id=956008925]
+visible = false
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[connection signal="timeout" from="Timer" to="." method="_on_iframe_timeout"]

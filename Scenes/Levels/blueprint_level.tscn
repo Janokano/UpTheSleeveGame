@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://4epxmttnfnll"]
+
+[ext_resource type="Script" uid="uid://bs80cfnk646h3" path="res://Scripts/Level.gd" id="1_2s6qe"]
+[ext_resource type="Texture2D" uid="uid://qbs5q48a80dt" path="res://Assets/TileSet.png" id="2_1nwcr"]
+[ext_resource type="PackedScene" uid="uid://c72ulpe7y6t11" path="res://Scenes/transition.tscn" id="2_tfpex"]
+[ext_resource type="PackedScene" uid="uid://c1k0ty2cg4v5o" path="res://Scenes/door.tscn" id="3_1nwcr"]
+[ext_resource type="TileSet" uid="uid://dtb66jt5gm61e" path="res://Resources/tile_set.tres" id="3_xyrtl"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hduth"]
+texture = ExtResource("2_1nwcr")
+texture_region_size = Vector2i(32, 32)
+1:4/0 = 0
+1:5/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ng5le"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_hduth")
+
+[node name="BlueprintLevel" type="Node2D" unique_id=1268511505 node_paths=PackedStringArray("door", "enemy_spawners_node", "timer")]
+script = ExtResource("1_2s6qe")
+door = NodePath("Door")
+enemy_spawners_node = NodePath("Spawners")
+timer = NodePath("Timer")
+
+[node name="Background" type="TileMapLayer" parent="." unique_id=542892368]
+z_index = -20
+tile_set = SubResource("TileSet_ng5le")
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=2115889013]
+tile_set = ExtResource("3_xyrtl")
+
+[node name="Transition" parent="." unique_id=1583017474 instance=ExtResource("2_tfpex")]
+
+[node name="Door" parent="." unique_id=872086709 instance=ExtResource("3_1nwcr")]
+
+[node name="Spawners" type="Node" parent="." unique_id=650809963]
+
+[node name="Timer" type="Timer" parent="." unique_id=935311878]
+one_shot = true

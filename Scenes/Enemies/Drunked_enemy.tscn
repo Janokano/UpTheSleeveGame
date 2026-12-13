@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://ccqpgak16on77"]
+
+[ext_resource type="Script" uid="uid://bcm5ds0b4ecmx" path="res://Scripts/Enemy/flippy_throwy_enemy.gd" id="1_gqotn"]
+[ext_resource type="Texture2D" uid="uid://bnigyt5vb5psa" path="res://Assets/Enemies/DrunkedBullet.png" id="2_5los8"]
+[ext_resource type="PackedScene" uid="uid://b43fcti05wy5u" path="res://Scenes/Components/attack_component.tscn" id="3_gqotn"]
+[ext_resource type="PackedScene" uid="uid://dr7mp5iv3a4oy" path="res://Scenes/Components/health_component.tscn" id="4_5los8"]
+[ext_resource type="SpriteFrames" uid="uid://dar71rdtscbod" path="res://Assets/Enemies/DrunkedFrames.tres" id="5_jn87i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(32, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y21wc"]
+size = Vector2(19, 25)
+
+[node name="DrunkedEnemy" type="CharacterBody2D" unique_id=1473622500 node_paths=PackedStringArray("Rface_cast", "Rfloor_cast", "Lfloor_cast", "Lface_cast")]
+collision_layer = 4
+collision_mask = 6
+script = ExtResource("1_gqotn")
+Rface_cast = NodePath("FaceCastR")
+Rfloor_cast = NodePath("FloorCastR")
+Lfloor_cast = NodePath("FloorCastL")
+Lface_cast = NodePath("FaceCastL")
+bullet_texture = ExtResource("2_5los8")
+iFrameTime = 0.1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1957694379]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=657163794]
+sprite_frames = ExtResource("5_jn87i")
+animation = &"Hurt"
+autoplay = "Idle"
+
+[node name="FloorCastR" type="RayCast2D" parent="." unique_id=1359405480]
+position = Vector2(19, 11)
+target_position = Vector2(0, 7)
+collision_mask = 2
+
+[node name="FloorCastL" type="RayCast2D" parent="." unique_id=1889790696]
+position = Vector2(-19, 11)
+target_position = Vector2(0, 7)
+collision_mask = 2
+
+[node name="FaceCastR" type="RayCast2D" parent="." unique_id=1936609425]
+position = Vector2(17, -7)
+target_position = Vector2(5, 0)
+collision_mask = 2
+
+[node name="FaceCastL" type="RayCast2D" parent="." unique_id=1127561741]
+position = Vector2(-17, -7)
+target_position = Vector2(-5, 0)
+collision_mask = 2
+
+[node name="CollisionAttack" parent="." unique_id=906806979 instance=ExtResource("3_gqotn")]
+damage = 1
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="CollisionAttack" unique_id=1796748993]
+position = Vector2(-1.5, 3.5)
+shape = SubResource("RectangleShape2D_y21wc")
+
+[node name="HealthComponent" parent="." unique_id=1874220891 instance=ExtResource("4_5los8")]
+iFrame_time = 0.2
+max_health = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HealthComponent" unique_id=608814508]
+position = Vector2(-1.5, 3.5)
+shape = SubResource("RectangleShape2D_y21wc")
+
+[node name="Timer" type="Timer" parent="." unique_id=71081969]
+one_shot = true

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cnhtfcutjvdcl"]
+
+[ext_resource type="Script" uid="uid://dmjhu7o1soymk" path="res://Scripts/bullet.gd" id="1_xjght"]
+[ext_resource type="PackedScene" uid="uid://b43fcti05wy5u" path="res://Scenes/Components/attack_component.tscn" id="2_oduel"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+
+[node name="Bullet" type="Area2D" unique_id=2126042174]
+top_level = true
+scale = Vector2(1.295, 1.295)
+collision_layer = 0
+collision_mask = 5
+script = ExtResource("1_xjght")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1627236319]
+scale = Vector2(0.5238996, 0.5238996)
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="AttackComponent" parent="." unique_id=906806979 instance=ExtResource("2_oduel")]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="AttackComponent" unique_id=1405549252]
+scale = Vector2(0.5238996, 0.5238996)
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2127982466]
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2099959393]
+rect = Rect2(-5.405406, -5.405406, 10.810812, 10.810812)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_screen_exited"]

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dmagske8p7dk1"]
+
+[ext_resource type="Script" uid="uid://x7dnf7bo7hjc" path="res://Scripts/Enemy/enemy_class.gd" id="1_cc1bd"]
+[ext_resource type="PackedScene" uid="uid://b43fcti05wy5u" path="res://Scenes/Components/attack_component.tscn" id="2_cc1bd"]
+[ext_resource type="PackedScene" uid="uid://dr7mp5iv3a4oy" path="res://Scenes/Components/health_component.tscn" id="3_bxqpq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(32, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ukyrk"]
+size = Vector2(32, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pu2lt"]
+size = Vector2(32, 29)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1473622500]
+collision_layer = 4
+script = ExtResource("1_cc1bd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1957694379]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=657163794]
+animation = &""
+
+[node name="CollisionAttack" parent="." unique_id=906806979 instance=ExtResource("2_cc1bd")]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="CollisionAttack" unique_id=514810376]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_ukyrk")
+
+[node name="HealthComponent" parent="." unique_id=1874220891 instance=ExtResource("3_bxqpq")]
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="HealthComponent" unique_id=756563520]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_pu2lt")
+
+[node name="Timer" type="Timer" parent="." unique_id=1557089933]

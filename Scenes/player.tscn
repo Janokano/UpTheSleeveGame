@@ -1,0 +1,250 @@
+[gd_scene format=3 uid="uid://dqeurfdd4keco"]
+
+[ext_resource type="Script" uid="uid://iyiu7gfdtgqf" path="res://Scripts/player.gd" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://cssb751a3att4" path="res://Scripts/Components/input_component.gd" id="2_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://dgm7lovr814sg" path="res://Assets/heartsBullet.png" id="2_pu2lt"]
+[ext_resource type="Texture2D" uid="uid://cju0k5w0aadcj" path="res://Assets/PlayerSpriteSheet.png" id="2_tx1dd"]
+[ext_resource type="Script" uid="uid://cl03o87bl54fc" path="res://Scripts/Components/move_component.gd" id="3_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://c86bkafyuls6t" path="res://Assets/clubsBullet.png" id="3_ukyrk"]
+[ext_resource type="Script" uid="uid://dl56urj0dox7t" path="res://Scripts/Components/hearts_component.gd" id="5_8erm5"]
+[ext_resource type="Script" uid="uid://dhdl8ldarum5g" path="res://Scripts/Components/clubs_component.gd" id="7_tx1dd"]
+[ext_resource type="Script" uid="uid://dhg11io22ndpx" path="res://Scripts/Components/diamonds_component.gd" id="8_gymyn"]
+[ext_resource type="PackedScene" uid="uid://b43fcti05wy5u" path="res://Scenes/Components/attack_component.tscn" id="9_tx1dd"]
+[ext_resource type="PackedScene" uid="uid://dr7mp5iv3a4oy" path="res://Scenes/Components/health_component.tscn" id="10_tx1dd"]
+[ext_resource type="Texture2D" uid="uid://64l13yw1evmx" path="res://Assets/kaboom.png" id="11_7dp3o"]
+[ext_resource type="Script" uid="uid://dcb68a0vbaelf" path="res://Scripts/Components/no_suit_component.gd" id="12_ukyrk"]
+[ext_resource type="Script" uid="uid://but0v6niufn8w" path="res://Scripts/player_audio_stream.gd" id="14_fd4e3"]
+[ext_resource type="AudioStream" uid="uid://wwi3pobmpq5g" path="res://Assets/Audio/card_draw_1.wav" id="15_qqcod"]
+[ext_resource type="AudioStream" uid="uid://ce1i7umn6dsu1" path="res://Assets/Audio/jump_short.wav" id="16_igrcy"]
+[ext_resource type="AudioStream" uid="uid://dtqsbscq53bdu" path="res://Assets/Audio/swipe.wav" id="17_igrcy"]
+[ext_resource type="AudioStream" uid="uid://b84qdrpi3nqsv" path="res://Assets/Audio/pop_3.wav" id="18_fs7ks"]
+[ext_resource type="AudioStream" uid="uid://yhrcu22v0h6s" path="res://Assets/Audio/explosion_medium.wav" id="19_fs7ks"]
+[ext_resource type="AudioStream" uid="uid://bel7uy2pbviov" path="res://Assets/Audio/kick.wav" id="20_l6n3p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gymyn"]
+atlas = ExtResource("2_tx1dd")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pu2lt"]
+atlas = ExtResource("2_tx1dd")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukyrk"]
+atlas = ExtResource("2_tx1dd")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dp3o"]
+atlas = ExtResource("2_tx1dd")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4iuc"]
+atlas = ExtResource("2_tx1dd")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd4e3"]
+atlas = ExtResource("2_tx1dd")
+region = Rect2(128, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqcod"]
+atlas = ExtResource("2_tx1dd")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igrcy"]
+atlas = ExtResource("2_tx1dd")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fs7ks"]
+atlas = ExtResource("2_tx1dd")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6n3p"]
+atlas = ExtResource("2_tx1dd")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_olqyp"]
+atlas = ExtResource("2_tx1dd")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpjfl"]
+atlas = ExtResource("2_tx1dd")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gymyn")
+}],
+"loop": 1,
+"name": &"Air",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pu2lt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukyrk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7dp3o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4iuc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd4e3")
+}],
+"loop": 0,
+"name": &"Dash",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qqcod")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_igrcy")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fs7ks")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6n3p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_olqyp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpjfl")
+}],
+"loop": 1,
+"name": &"Run",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(30.947292, 36.35585)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ukyrk"]
+radius = 102.0049
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+size = Vector2(33, 27)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(14, 29)
+
+[node name="Player" type="CharacterBody2D" unique_id=1934720110]
+collision_mask = 2
+script = ExtResource("1_v0iea")
+clubsBullet = ExtResource("3_ukyrk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1282495671]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"Dash"
+autoplay = "Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1335562445]
+position = Vector2(-0.5000006, 0.49999928)
+scale = Vector2(0.93707716, 0.8526826)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="InputComponent" type="Node" parent="." unique_id=1615324391]
+unique_name_in_owner = true
+script = ExtResource("2_cvnsp")
+
+[node name="MoveComponent" type="Node" parent="." unique_id=1617650031]
+unique_name_in_owner = true
+script = ExtResource("3_6t5aa")
+
+[node name="HeartsComponent" type="Node" parent="." unique_id=171617329]
+unique_name_in_owner = true
+script = ExtResource("5_8erm5")
+bullet_texture = ExtResource("2_pu2lt")
+
+[node name="Timer" type="Timer" parent="HeartsComponent" unique_id=42043254]
+
+[node name="ClubsComponent" type="Node" parent="." unique_id=1773828593 node_paths=PackedStringArray("boom_component", "boom_sprite")]
+unique_name_in_owner = true
+script = ExtResource("7_tx1dd")
+jump_speed = -550.0
+bullet_texture = ExtResource("3_ukyrk")
+boom_component = NodePath("BoomComponent")
+boom_sprite = NodePath("BoomComponent/Sprite2D")
+
+[node name="BoomComponent" parent="ClubsComponent" unique_id=1936323241 instance=ExtResource("9_tx1dd")]
+active = false
+damage = 10
+is_good = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClubsComponent/BoomComponent" unique_id=695617327]
+shape = SubResource("CircleShape2D_ukyrk")
+
+[node name="Sprite2D" type="Sprite2D" parent="ClubsComponent/BoomComponent" unique_id=872105963]
+visible = false
+show_behind_parent = true
+z_index = -1
+scale = Vector2(2.6666667, 2.6666667)
+texture = ExtResource("11_7dp3o")
+
+[node name="Timer" type="Timer" parent="ClubsComponent" unique_id=69758852]
+
+[node name="DiamondsComponent" type="Node" parent="." unique_id=1373055074 node_paths=PackedStringArray("attack_component")]
+unique_name_in_owner = true
+script = ExtResource("8_gymyn")
+attack_component = NodePath("AttackComponent")
+
+[node name="AttackComponent" parent="DiamondsComponent" unique_id=677973931 instance=ExtResource("9_tx1dd")]
+unique_name_in_owner = true
+priority = 1
+active = false
+damage = 6
+is_good = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DiamondsComponent/AttackComponent" unique_id=2031085287]
+visible = false
+position = Vector2(-0.5, 2.5)
+shape = SubResource("RectangleShape2D_57qmd")
+
+[node name="Timer" type="Timer" parent="DiamondsComponent" unique_id=1376921458]
+
+[node name="NoSuitComponent" type="Node" parent="." unique_id=1958671745]
+script = ExtResource("12_ukyrk")
+jump_speed = -600.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1017897245]
+one_shot = true
+
+[node name="HealthComponent" parent="." unique_id=1874220891 instance=ExtResource("10_tx1dd")]
+unique_name_in_owner = true
+iFrame_time = 1.0
+max_health = 4
+is_good = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HealthComponent" unique_id=956008925]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1757273850]
+zoom = Vector2(2.37, 2.37)
+limit_bottom = 81
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=519706746]
+bus = &"SFX"
+script = ExtResource("14_fd4e3")
+cardAttack = ExtResource("15_qqcod")
+jump = ExtResource("16_igrcy")
+dash = ExtResource("17_igrcy")
+kill = ExtResource("18_fs7ks")
+boom = ExtResource("19_fs7ks")
+hurt = ExtResource("20_l6n3p")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timeout"]

@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://cmywxw8531rh6"]
+
+[ext_resource type="Texture2D" uid="uid://bi2wm07kc73xs" path="res://Assets/title.png" id="1_klylv"]
+[ext_resource type="Script" uid="uid://d45aemv81gh1" path="res://Scripts/title_screen.gd" id="1_p3fck"]
+[ext_resource type="PackedScene" uid="uid://bpwpeukhikh7" path="res://Scenes/game.tscn" id="2_4gxqj"]
+[ext_resource type="Texture2D" uid="uid://bk2x61tqqp8i7" path="res://Assets/comic.png" id="4_twnyg"]
+
+[node name="TitleScreen" type="Control" unique_id=2053416154]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p3fck")
+mainScene = ExtResource("2_4gxqj")
+
+[node name="TitleStuff" type="Control" parent="." unique_id=1844924402]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="TitleStuff" unique_id=688144042]
+layout_mode = 0
+offset_right = 1150.0
+offset_bottom = 646.0
+color = Color(0.5398801, 0.1942361, 0.1759868, 1)
+
+[node name="Button" type="Button" parent="TitleStuff" unique_id=441683795]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 374.0
+offset_top = 390.0
+offset_right = 738.0
+offset_bottom = 475.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 52
+text = "Start"
+
+[node name="Label" type="Label" parent="TitleStuff" unique_id=2036896]
+layout_mode = 0
+offset_right = 1148.0
+offset_bottom = 185.0
+
+[node name="TextureRect" type="TextureRect" parent="TitleStuff" unique_id=2009247969]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 111.0
+offset_right = 1025.8853
+offset_bottom = 381.0
+grow_horizontal = 2
+texture = ExtResource("1_klylv")
+expand_mode = 1
+
+[node name="Label2" type="Label" parent="TitleStuff" unique_id=1653818643]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 914.0
+offset_top = 598.0
+offset_right = 1144.0
+offset_bottom = 633.0
+theme_override_font_sizes/font_size = 25
+text = "Made by: Janokano"
+
+[node name="comic" type="TextureRect" parent="." unique_id=158317164]
+layout_mode = 0
+offset_right = 1153.1523
+offset_bottom = 571.0
+texture = ExtResource("4_twnyg")
+expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="comic" unique_id=1447656805]
+modulate = Color(0.7647059, 0.7647059, 0.7647059, 1)
+layout_mode = 0
+offset_top = 561.0
+offset_right = 1156.0
+offset_bottom = 649.0
+
+[node name="ColorRect2" type="ColorRect" parent="comic" unique_id=2139527981]
+layout_mode = 0
+offset_right = 1154.0
+offset_bottom = 649.0
+color = Color(0, 0, 0, 0.15686275)
+
+[node name="Button" type="Button" parent="comic" unique_id=597640330]
+layout_mode = 0
+offset_left = 866.0
+offset_top = 454.0
+offset_right = 1108.0
+offset_bottom = 561.0
+theme_override_font_sizes/font_size = 52
+text = "Begin"
+
+[connection signal="button_up" from="TitleStuff/Button" to="." method="_on_button_start"]
+[connection signal="button_up" from="comic/Button" to="." method="_on_button_begin"]
